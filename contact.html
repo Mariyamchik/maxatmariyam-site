@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#6350c9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%236350c9'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='700'%3EM%3C/text%3E%3C/svg%3E">
+<title>Maxat Mariyam</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/boot.js"></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body data-page="contact">
+<header id="side" class="top"></header>
+<main id="main" class="wrap" tabindex="-1">
+<div class="page-head"><img class="avatar" id="c-ph" src="images/profile.jpg" width="96" height="96" alt=""><h1 data-i18n="contactTitle"></h1></div>
+<p class="lead" data-i18n="contactIntro"></p>
+<p class="cta" data-links hidden><a class="btn ghost" data-link="github" target="_blank" rel="noopener noreferrer" data-i18n="ghLink"></a> <a class="btn ghost" data-link="linkedin" target="_blank" rel="noopener noreferrer" data-i18n="liLink"></a></p>
+<p id="mailrow" hidden><span data-i18n="emailLabel"></span> <code id="mail"></code> <button type="button" class="btn ghost" id="copy"></button></p>
+<form id="form" novalidate>
+<label for="f-name" data-i18n="fName"></label>
+<input id="f-name" type="text" maxlength="80" autocomplete="name" aria-describedby="e-name">
+<p class="err" id="e-name" role="alert"></p>
+<label for="f-email" data-i18n="fEmail"></label>
+<input id="f-email" type="email" maxlength="120" autocomplete="email" aria-describedby="e-email">
+<p class="err" id="e-email" role="alert"></p>
+<label for="f-msg" data-i18n="fMsg"></label>
+<textarea id="f-msg" rows="5" maxlength="1000" aria-describedby="e-msg count"></textarea>
+<p class="note" id="count"></p>
+<p class="err" id="e-msg" role="alert"></p>
+<button type="submit" class="btn" data-i18n="fSend"></button>
+</form>
+<div class="result" id="result" role="status" hidden><h3 data-i18n="resultH"></h3><pre id="res-pre"></pre><p class="note" id="res-note"></p><button type="button" class="btn ghost" id="res-copy"></button></div>
+<section class="reveal"><h2 data-i18n="privH"></h2><p data-i18n="priv"></p><ul class="plain" data-i18n-list="privList"></ul></section>
+</main>
+<footer id="foot" class="foot"></footer>
+<noscript><p class="noscript">Enable JavaScript / JavaScript қосыңыз / Включите JavaScript.</p></noscript>
+</body>
+</html>
