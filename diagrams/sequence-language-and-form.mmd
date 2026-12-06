@@ -1,0 +1,36 @@
+sequenceDiagram
+    actor V as Visitor
+    participant P as Page HTML
+    participant B as boot.js
+    participant A as app.js
+    participant D as i18n.js (SITE, I18N)
+    participant S as localStorage
+
+    V->>P: Open any page
+    P->>B: Run before first paint
+    B->>S: Read "theme"
+    S-->>B: dark / light / empty
+    B->>P: Set html.js and data-theme
+    P->>D: Load SITE and I18N dictionaries
+    P->>A: Run app.js
+    A->>A: buildShell (header, menu, switchers)
+    A->>S: Read "lang" (after ?lang= parameter)
+    S-->>A: kk / ru / en / empty
+    A->>D: Get dictionary (default kk)
+    A->>P: setLang: html lang, title, description, texts, cards, filters
+
+    V->>A: Click RU or EN button
+    A->>S: Save "lang"
+    A->>D: Get dictionary for the chosen language
+    A->>P: Re-render all texts and validation messages
+
+    V->>A: Submit contact form
+    A->>A: Validate name, email, message
+    alt any field invalid
+        A->>P: Show localized error under the field
+    else all fields valid
+        A->>P: Show message preview with textContent
+        opt SITE.email is set
+            A->>V: Open mailto: draft in mail app
+        end
+    end

@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph Pages["HTML pages (no visible text)"]
+        H1[index.html]
+        H2[education.html]
+        H3[projects.html]
+        H4[gallery.html]
+        H5[contact.html]
+    end
+
+    subgraph Scripts["JavaScript"]
+        BOOT["boot.js: js flag, saved theme"]
+        APP["app.js: shell, setLang, renderers, lightbox, form"]
+        I18N["i18n.js: SITE settings + I18N kk/ru/en"]
+    end
+
+    CSS["style.css: tokens, light and dark themes, responsive grid"]
+    IMG[("images/: own photos")]
+    LS[("localStorage: lang, theme")]
+    TOOL["tools/check-i18n.js: consistency check"]
+    MAIL["Visitor mail app via mailto:"]
+
+    Pages --> BOOT
+    Pages --> I18N
+    Pages --> APP
+    Pages --> CSS
+    APP -->|reads texts and settings| I18N
+    APP -->|reads and writes| LS
+    BOOT -->|reads| LS
+    APP -->|loads, falls back if missing| IMG
+    APP -->|opens draft| MAIL
+    TOOL -.->|verifies| I18N
